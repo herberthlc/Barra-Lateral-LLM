@@ -1,0 +1,2 @@
+{ "extName": { "message": "Barra Lateral LLM (servidores próprios)" },
+  "extDesc": { "message": "Chat de IA na barra lateral com contexto das abas. Use qualquer servidor compatível com OpenAI (FreeLLMAPI, Ollama, OpenRouter...)." } }

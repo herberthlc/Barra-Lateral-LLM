@@ -1,0 +1,2 @@
+{ "extName": { "message": "LLM Sidebar (custom servers)" },
+  "extDesc": { "message": "AI chat in the side panel with tab context. Use any OpenAI-compatible server (FreeLLMAPI, Ollama, OpenRouter...)." } }

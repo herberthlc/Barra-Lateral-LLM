@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM Sidebar</title>
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+<header id="top">
+  <select id="profileSel"></select>
+  <select id="modelSel"></select>
+  <button id="histBtn" class="icon" data-i18n-title="history">🕘</button>
+  <button id="newBtn" class="icon" data-i18n-title="newChat">＋</button>
+  <button id="setBtn" class="icon" data-i18n-title="settings">⚙</button>
+</header>
+
+<div id="hist" hidden>
+  <input id="search" type="search" data-i18n-ph="search">
+  <div id="histList"></div>
+</div>
+
+<section id="msgs"></section>
+
+<div id="ctxBar">
+  <label class="chip cur" id="curChip"><input type="checkbox" id="shareCur"><span id="curTxt"></span></label>
+  <span id="pins"></span>
+  <button id="addTabs" class="chip add" data-i18n="addTabs"></button>
+  <button id="clearCtx" class="chip add" data-i18n="clearCtx" hidden></button>
+</div>
+<div id="tabsPop" hidden></div>
+
+<footer id="composer">
+  <div class="box">
+    <textarea id="input" rows="1" data-i18n-ph="placeholder"></textarea>
+    <button id="send" class="btn primary"></button>
+  </div>
+</footer>
+
+<dialog id="dlg">
+  <form method="dialog" class="dlg-head"><h2 data-i18n="settings"></h2><button class="icon" value="close">✕</button></form>
+  <nav class="tabs" id="tabs">
+    <button data-tab="servers" class="on" data-i18n="tabServers"></button>
+    <button data-tab="chat" data-i18n="tabChat"></button>
+    <button data-tab="general" data-i18n="tabGeneral"></button>
+    <button data-tab="data" data-i18n="tabData"></button>
+  </nav>
+  <div class="dlg-body">
+    <div class="tab on" id="tab-servers">
+      <div class="row"><select id="pSel"></select><button id="pAdd" class="btn" data-i18n="add"></button><button id="pDel" class="btn danger" data-i18n="remove"></button></div>
+      <label><span data-i18n="preset"></span><select id="pPreset"></select></label>
+      <label><span data-i18n="pName"></span><input id="pName" autocomplete="off"></label>
+      <label><span data-i18n="pUrl"></span><input id="pUrl" placeholder="http://localhost:3001/v1" autocomplete="off" spellcheck="false"></label>
+      <label><span data-i18n="pKey"></span><span class="inline"><input id="pKey" type="password" autocomplete="off" spellcheck="false"><button type="button" id="pEye" class="btn">👁</button></span></label>
+      <label><span data-i18n="pModel"></span><span class="inline"><input id="pModel" list="modelList" autocomplete="off" spellcheck="false"><datalist id="modelList"></datalist><button type="button" id="pFetch" class="btn" data-i18n="fetchModels"></button></span></label>
+      <div class="row"><button id="pTest" class="btn" data-i18n="test"></button><span id="pStatus" class="status"></span></div>
+      <p class="note" data-i18n="urlNote"></p>
+    </div>
+    <div class="tab" id="tab-chat">
+      <label><span data-i18n="sysPrompt"></span><textarea id="sSys" rows="4"></textarea></label>
+      <label><span><span data-i18n="temp"></span>: <b id="tVal"></b></span><input id="sTemp" type="range" min="0" max="2" step="0.1"></label>
+      <label><span data-i18n="maxTok"></span><input id="sMax" type="number" min="0"></label>
+      <label><span data-i18n="ctxChars"></span><input id="sCtxChars" type="number" min="1000" step="1000"></label>
+      <label class="chk"><input id="sStream" type="checkbox"><span data-i18n="stream"></span></label>
+      <label class="chk"><input id="sClearNew" type="checkbox"><span data-i18n="clearOnNew"></span></label>
+    </div>
+    <div class="tab" id="tab-general">
+      <label><span data-i18n="lang"></span><select id="gLang"><option value="pt-BR">Português (Brasil)</option><option value="en">English</option></select></label>
+      <label><span data-i18n="theme"></span><select id="gTheme"><option value="auto" data-i18n="themeAuto"></option><option value="light" data-i18n="themeLight"></option><option value="dark" data-i18n="themeDark"></option></select></label>
+    </div>
+    <div class="tab" id="tab-data">
+      <div class="row"><button id="dExport" class="btn" data-i18n="export"></button><button id="dImport" class="btn" data-i18n="import"></button><input id="dFile" type="file" accept="application/json" hidden></div>
+      <div class="row"><button id="dClear" class="btn danger" data-i18n="clearAll"></button></div>
+      <p class="note" data-i18n="dataNote"></p>
+    </div>
+  </div>
+</dialog>
+<div id="toast"></div>
+<script src="sidepanel.js"></script>
+</body>
+</html>
