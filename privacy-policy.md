@@ -21,7 +21,8 @@ Use ⚙ → Dados → "Apagar histórico", ou remova a extensão para apagar tud
 O uso dos dados se restringe a fornecer a função única da extensão (chat com contexto das abas), em conformidade com a Política de Dados de Usuário dos Serviços de API do Google, incluindo os requisitos de Uso Limitado.
 
 ## Contato
-herberth.loiola@gmail.com
+superdompro
+superdompro@proton.me
 
 ---
 # Privacy Policy — LLM Sidebar (custom servers)
@@ -36,4 +37,4 @@ Last updated: 2026-12-06
 - **Permissions** are requested per site, when you configure a server or pick a tab, and can be revoked at chrome://extensions.
 - **Deleting data:** ⚙ → Data → "Delete history", or uninstall the extension.
 - **Limited Use:** data use is limited to providing the extension's single purpose, in compliance with the Chrome Web Store User Data Policy, including Limited Use requirements.
-- **Contact:** herberth.loiola@gmail.com
+- **Contact:** superdompro superdompro@proton.me
